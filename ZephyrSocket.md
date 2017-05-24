@@ -24,3 +24,9 @@ s.connect(("192.0.2.2", 80))
 s.send(b"GET /foo HTTP/1.0\r\n\r\n")
 s.recv(1000)
 ~~~
+
+For further testing, DNS server/proxy running on the host (192.0.2.2) is required. A typical Ubuntu system runs `dnsmasq` proxy, but it doesn't pick up newly created network interfaces, so you need to restart it explicitly:
+
+~~~
+service dnsmasq restart
+~~~
