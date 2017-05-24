@@ -1,3 +1,6 @@
+Building
+--------
+
 Currently, building MicroPython Zephyr port with network sockets support requires special branches both for Zephyr and for MicroPython:
 
 1. `git clone https://github.com/pfalcon/zephyr; git checkout master-micropython`. Use `git pull --rebase` to update (branch rebased).
@@ -8,6 +11,9 @@ Currently, building MicroPython Zephyr port with network sockets support require
 6. `make run`. If it doesn't start up, check your step 3.
 7. From another terminal, `ping 192.0.2.1`. If pings don't come thru, check your step 3.
 8. Switch back to QEMU terminal from step 6, and start playing!
+
+Testing
+-------
 
 Sample code, connecting to HTTP server on your local machine (Apache runs by default on many Linux machines, if not, install it):
 
