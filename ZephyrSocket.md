@@ -34,6 +34,8 @@ For further testing, DNS server/proxy running on the host (192.0.2.2) is require
 service dnsmasq restart
 ~~~
 
+Also, make sure that you set up masquerading iptable rules to allow access to Internet from Zephyr/QEMU: https://www.zephyrproject.org/doc/subsystems/networking/qemu_setup.html#setting-up-nat-masquerading-to-access-internet
+
 ### HTTP Client testing
 
 To test large (multi-megabyte) HTTP downloads from a real Internet server, run:
