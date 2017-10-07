@@ -1,10 +1,10 @@
 Building
 --------
 
-~~Currently, building MicroPython Zephyr port with network sockets support requires special branches both for Zephyr and for MicroPython:~~. All Zephyr changes are merged upstream.
+~~Currently, building MicroPython Zephyr port with network sockets support requires special branches both for Zephyr and for MicroPython:~~. All Zephyr changes are merged upstream. (zephyr-socket2 branch is gone, zephyr-wip is used now.)
 
 1. ~~`git clone https://github.com/pfalcon/zephyr; git checkout master-micropython`. Use `git pull --rebase` to update (branch rebased).~~ Use Zephyr master.
-2. `git clone https://github.com/pfalcon/micropython; git checkout zephyr-socket2`. Use `git pull --rebase` to update (branch rebased).
+2. `git clone https://github.com/pfalcon/micropython; git checkout zephyr-wip`. Use `git pull --rebase` to update (branch rebased).
 3. Follow https://www.zephyrproject.org/doc/subsystems/networking/qemu_setup.html to bring up QEMU TAP/SLIP based local networking. To access Internet, you will need to setup NAT rules as described there too.
 4. Setup Zephyr environment for `master-micropython` per its docs.
 5. `cd micropython/zephyr; make`
