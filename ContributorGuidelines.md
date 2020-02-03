@@ -1,4 +1,4 @@
-NOTE: These guidelines were initially written by @pfalcon for MicroPython. References to MicroPython are retained below, but the document fully applies to Pycopy. 
+NOTE: These guidelines were initially written by @pfalcon for MicroPython. References to MicroPython may be retained below, but the document fully applies to Pycopy. 
 
 # What to contribute
 
@@ -14,34 +14,34 @@ Here are more specific examples:
 
 # Where to contribute
 
-We write MicroPython in C not to keep writing code in C. We write it to let us and everyone write code in Python. This should be a good rule of thumb - anything which can be written in Python, should be written in Python, unless there're *really* good reasons to write it in C. 
+We write Pycopy in C not to keep writing code in C. We write it to let us and everyone write code in Python. This should be a good rule of thumb - anything which can be written in Python, should be written in Python, unless there're *really* good reasons to write it in C. 
 
-So, while we cannot achieve full CPython compatibility in MicroPython, we want to have as complete as possible, CPython-compatible standard library written in Python, there's a separate project for that: https://github.com/micropython/micropython-lib .
+So, while we might not achieve full CPython compatibility in Pycopy, we want to have as complete as possible, CPython-compatible standard library written in Python, there's a separate project for that: https://github.com/pfalcon/pycopy-lib .
 
-But note that even micropython-lib has its pretty well defined scope: it's for Python standard library modules, plus, as an exception, for modules we consider to be a part of "standard MicroPython library". micropython-lib is not intended to become the single destination (or an outright dump) of all modules MicroPython. Instead, we would like to achieve the same model as used by Python in general: there's a wide community, with a multitude of modules maintained by individual members of it.
+But note that even pycopy-lib has its pretty well defined scope: it's for Python standard library modules, plus, as an exception, for modules we consider to be a part of "standard Pycopy library". pycopy-lib is not intended to become the single destination (or an outright dump) of all modules Pycopy. Instead, we would like to achieve the same model as used by Python in general: there's a wide community, with a multitude of modules maintained by individual members of it.
 
-Summing up, you have 3 choices where to contribute with MicroPython development:
+Summing up, you have 3 choices where to contribute with Pycopy development:
 
-* MicroPython core
-* micropython-lib
+* Pycopy core
+* pycopy-lib
 * Maintain your own module or port, as a part of the general MicroPython community  
 
 So, it is worth considering where some change fits better. It may be not immediately obvious either, so may take some discussion, as described in the following section. 
 
 # How to contribute
 
-Please make sure you read previous sections to understand MicroPython philosophy and approach. We expect that contributors will be aligned with them in general, because otherwise it would be hard to understand why a specific change is proposed at all.
+Please make sure you read previous sections to understand Pycopy philosophy and approach. We expect that contributors will be aligned with them in general, because otherwise it would be hard to understand why a specific change is proposed at all.
 
-If you're not sure if some change would go along with MicroPython approach, please discuss this change first. We have 2 channels of communication:
+If you're not sure if some change would go along with Pycopy approach, please discuss this change first. There're following channel(s) of communication:
 
-* [Project tickets](https://github.com/micropython/micropython/issues)
-* [Development forum](http://forum.micropython.org/viewforum.php?f=3)
+* [Project tickets](https://github.com/pfalcon/pycopy/issues)
+* [Reddit forum](https://old.reddit.com/r/Pycopy/)
 
 You may not agree with us on interpretation of a specific feature, so please share your point of view, and be prepared to elaborate and argue it - we're here to listen, and discussion is the way to run projects. But at the same time please keep in mind that we necessarily have to be conservative to achieve (and not lose on the way) the project aims as stated in the "What to contribute" section, so we may suggest better destination to apply your change/effort to, per the "Where to contribute" section.
 
 We accept changes using Github pull requests, as the most seamless way for both ourselves and contributors. When you make commits for a change, please follow the format of existing commit messages (use "git log" to review them). For considerable changes, we expect a detailed, yet formal and concise description of the change in the commit message. If you make 2 or more considerable changes, they should go in separate commits. The same applies to unrelated changes - for example, don't put formatting changes and actual code changes in one commit. 
 
-When you submit a pull request, please make sure that it's understood why you propose this change: what problem it addresses, how it improves MicroPython (and at the same time, not deteriorates it, taking into account stringent constraints of the "What to contribute" section). Good, detailed commit messages are an easy way to achieve this, and yet sometimes it's better to put informal points, colloquial arguments and big examples in comments to a pull request instead, to keep commit messages concise and focused.
+When you submit a pull request, please make sure that it's understood why you propose this change: what problem it addresses, how it improves Pycopy (and at the same time, not deteriorates it, taking into account stringent constraints of the "What to contribute" section). Good, detailed commit messages are an easy way to achieve this, and yet sometimes it's better to put informal points, colloquial arguments and big examples in comments to a pull request instead, to keep commit messages concise and focused.
 
 
 # "Django criteria"
@@ -49,5 +49,5 @@ When you submit a pull request, please make sure that it's understood why you pr
 As an example of application of previous ideas, (semi-serious) "Django criteria" are introduced regarding adding new features, which are roughly superfluous, not overly important, or rather rare to use:
 
 * If you write your own code, and there's another way to achieve it with other existing features, please just do it this other way.
-* If you port existing code, you'll likely find out that a lot of features missing, so adding all of them will be a lot of work, and will bloat MicroPython, and adding just one or few won't make a big difference. (So, just keep *porting*, by patching existing code to use facilities MicroPython already provides.)
-* However, if you tried to run a big, well-known package, like Django, and found that only few features are missing to run it out of the box, without any patching, then we definitely would like to add them to be able to claim that MicroPython can run Django ;-).
+* If you port existing code, you'll likely find out that a lot of features missing, so adding all of them will be a lot of work, and will bloat Pycopy, and adding just one or few won't make a big difference. (So, just keep *porting*, by patching existing code to use facilities Pycopy already provides.)
+* However, if you tried to run a big, well-known package, like Django, and found that only few features are missing to run it out of the box, without any patching, then we definitely would like to add them to be able to claim that Pycopy can run Django ;-).
